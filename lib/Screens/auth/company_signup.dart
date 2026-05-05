@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
+// import '../services/auth_service.dart';
+import '../../services/auth_service.dart';
+import '../../services/api.dart';
+
+// import 'api.dart'; // Or the correct path to your api.dart file
 
 class CompanySignupScreen extends StatefulWidget {
   @override
@@ -14,19 +18,37 @@ class _CompanySignupScreenState extends State<CompanySignupScreen> {
   bool loading = false;
   String message = "";
 
+  // void signup() async {
+  //   setState(() => loading = true);
+
+  //   final res = await AuthService.companySignup(
+  //     name: nameController.text,
+  //     email: emailController.text,
+  //   );
+
+  //   setState(() {
+  //     loading = false;
+  //     message = res["message"] ?? "Error occurred";
+  //   });
+  // }
+
   void signup() async {
-    setState(() => loading = true);
+  setState(() => loading = true);
+  
+  print("Attempting to connect to: $baseUrl/companies/signup/"); // ADD THIS
 
-    final res = await AuthService.companySignup(
-      name: nameController.text,
-      email: emailController.text,
-    );
+  final res = await AuthService.companySignup(
+    name: nameController.text,
+    email: emailController.text,
+  );
 
-    setState(() {
-      loading = false;
-      message = res["message"] ?? "Error occurred";
-    });
-  }
+  print("Response received: $res"); // ADD THIS
+
+  setState(() {
+    loading = false;
+    message = res["message"] ?? "Error occurred";
+  });
+}
 
   @override
   Widget build(BuildContext context) {
